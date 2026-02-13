@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 210" width="148mm" height="210mm">
+  <style>
+    path { stroke: black; fill: none; }
+  </style>
+
+  <!-- Signature for v2, lower-right corner, small and quiet -->
+  <!-- Positioned to sit in the empty space below the trailing line -->
+
+  <!-- A tiny spiral — the drawing signs itself -->
+  <path d="M 112,192 C 112,191 113,190.5 113.5,190.5 C 114.2,190.5 114.8,191.2 114.8,192 C 114.8,193 113.8,193.7 113,193.7 C 111.8,193.7 111,192.7 111,191.5 C 111,190 112.2,189 113.7,189 C 115.5,189 116.5,190.3 116.5,192 C 116.5,194 115,195.3 113,195.3" stroke-width="0.3"/>
+
+</svg>
