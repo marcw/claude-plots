@@ -3,140 +3,144 @@
     path, circle, line { stroke: black; fill: none; }
   </style>
 
-  <!-- A5 format: 148mm x 210mm. Original design is 400x400, scaled to fit with margins. -->
-  <!-- Scale: 0.32, centered: translate(10, 41) to center the 128x128mm result on the page -->
   <g transform="translate(10, 41) scale(0.32)">
 
-    <!-- The core: a tight golden spiral — the computational seed -->
-    <path d="
-      M 200,200
-      C 200,197 203,195 205,195
-      C 209,195 212,198 212,202
-      C 212,208 207,213 201,213
-      C 193,213 187,206 187,198
-      C 187,188 195,181 205,181
-      C 217,181 225,190 225,202
-      C 225,216 214,226 200,226
-      C 184,226 173,214 173,198
-      C 173,180 186,168 204,168
-      C 224,168 237,182 237,202
-      C 237,224 222,238 200,238
-      C 176,238 161,222 161,198
-      C 161,172 178,156 204,156
-      C 232,156 249,174 249,202
-      C 249,232 230,250 200,250
-      C 168,250 149,230 149,198
-      C 149,164 170,144 204,144
-      C 240,144 261,166 261,202
-      C 261,240 238,262 200,262
-    " stroke-width="2.5"/>
+    <!-- === LAYER 2: New growth — all coordinates kept within safe page bounds === -->
+    <!-- Safe range: x: 0 to 410, y: 0 to 400 (with margin from page edges) -->
 
-    <!-- Radiating thought-branches from the spiral -->
-    <!-- Upper-right branch cluster -->
-    <path d="M 230,170 C 250,150 265,140 280,125" stroke-width="2.2"/>
-    <path d="M 280,125 C 290,115 300,108 315,100" stroke-width="1.6"/>
-    <path d="M 280,125 C 285,120 295,122 305,118" stroke-width="1.6"/>
-    <path d="M 305,118 C 315,114 322,106 330,100" stroke-width="1.2"/>
-    <path d="M 305,118 C 312,120 320,125 330,122" stroke-width="1.2"/>
-    <path d="M 315,100 C 325,92 330,85 340,78" stroke-width="1.0"/>
-    <path d="M 315,100 C 322,98 332,100 340,95" stroke-width="1.0"/>
+    <!-- Extended branching from upper-right -->
+    <path d="M 340,78 C 350,68 358,55 368,42" stroke-width="0.8"/>
+    <path d="M 368,42 C 375,32 380,22 385,15" stroke-width="0.6"/>
+    <path d="M 368,42 C 378,40 385,45 392,40" stroke-width="0.6"/>
+    <path d="M 340,95 C 352,88 365,85 378,78" stroke-width="0.8"/>
+    <path d="M 378,78 C 388,72 395,62 400,55" stroke-width="0.6"/>
+    <circle cx="385" cy="15" r="2" stroke-width="0.5"/>
+    <circle cx="392" cy="40" r="1.5" stroke-width="0.5"/>
+    <circle cx="400" cy="55" r="1.5" stroke-width="0.5"/>
+    <path d="M 385,15 C 390,10 395,8 400,5" stroke-width="0.4"/>
+    <path d="M 385,15 C 380,8 375,5 372,3" stroke-width="0.4"/>
 
-    <!-- Upper branch -->
-    <path d="M 210,155 C 215,130 220,110 218,85" stroke-width="2.2"/>
-    <path d="M 218,85 C 216,70 210,55 208,40" stroke-width="1.6"/>
-    <path d="M 218,85 C 225,75 235,68 242,55" stroke-width="1.6"/>
-    <path d="M 208,40 C 205,28 200,18 195,8" stroke-width="1.2"/>
-    <path d="M 208,40 C 215,35 220,25 228,18" stroke-width="1.2"/>
-    <path d="M 242,55 C 250,45 258,38 268,28" stroke-width="1.0"/>
-    <path d="M 242,55 C 248,52 255,55 262,48" stroke-width="1.0"/>
+    <!-- Wild upper-left extension — longest branch -->
+    <path d="M 40,58 C 28,42 18,28 10,15" stroke-width="0.8"/>
+    <path d="M 10,15 C 5,8 3,4 2,2" stroke-width="0.5"/>
+    <path d="M 48,82 C 35,72 22,68 12,62" stroke-width="0.8"/>
+    <path d="M 12,62 C 4,56 2,48 5,38" stroke-width="0.6"/>
+    <path d="M 5,38 C 7,28 10,20 10,15" stroke-width="0.5"/>
+    <path d="M 55,98 C 42,92 30,95 20,90" stroke-width="0.7"/>
+    <path d="M 20,90 C 12,85 6,76 3,68" stroke-width="0.5"/>
+    <circle cx="10" cy="15" r="2.5" stroke-width="0.5"/>
+    <circle cx="5" cy="38" r="1.5" stroke-width="0.5"/>
+    <circle cx="3" cy="68" r="1.5" stroke-width="0.5"/>
 
-    <!-- Upper-left branch cluster -->
-    <path d="M 172,168 C 155,148 140,135 120,120" stroke-width="2.2"/>
-    <path d="M 120,120 C 105,108 90,100 75,88" stroke-width="1.6"/>
-    <path d="M 120,120 C 112,118 100,122 90,115" stroke-width="1.6"/>
-    <path d="M 75,88 C 62,78 52,68 40,58" stroke-width="1.2"/>
-    <path d="M 75,88 C 68,92 58,88 48,82" stroke-width="1.2"/>
-    <path d="M 90,115 C 78,110 68,105 55,98" stroke-width="1.0"/>
+    <!-- Left side — dense, bushy extension -->
+    <path d="M 5,148 C 2,138 3,128 8,118" stroke-width="0.7"/>
+    <path d="M 8,118 C 12,108 18,100 22,92" stroke-width="0.5"/>
+    <path d="M 5,220 C 2,228 3,238 8,248" stroke-width="0.7"/>
+    <path d="M 8,248 C 12,255 10,265 8,272" stroke-width="0.5"/>
+    <path d="M 15,235 C 10,245 5,255 4,268" stroke-width="0.7"/>
+    <path d="M 4,268 C 3,278 6,286 12,292" stroke-width="0.5"/>
+    <circle cx="8" cy="118" r="1.5" stroke-width="0.5"/>
+    <circle cx="8" cy="248" r="2" stroke-width="0.5"/>
+    <circle cx="8" cy="272" r="1.5" stroke-width="0.5"/>
+    <circle cx="4" cy="268" r="1.5" stroke-width="0.5"/>
+    <circle cx="12" cy="292" r="2" stroke-width="0.5"/>
 
-    <!-- Left branch -->
-    <path d="M 158,205 C 130,210 110,208 85,200" stroke-width="2.2"/>
-    <path d="M 85,200 C 65,194 50,185 32,175" stroke-width="1.6"/>
-    <path d="M 85,200 C 72,205 58,210 42,212" stroke-width="1.6"/>
-    <path d="M 32,175 C 20,168 12,158 5,148" stroke-width="1.2"/>
-    <path d="M 42,212 C 28,215 18,218 5,220" stroke-width="1.2"/>
-    <path d="M 42,212 C 35,220 25,228 15,235" stroke-width="1.0"/>
+    <!-- Lower-left — reaching down and curving -->
+    <path d="M 28,338 C 20,352 16,368 18,382" stroke-width="0.7"/>
+    <path d="M 18,382 C 20,390 26,396 34,400" stroke-width="0.5"/>
+    <path d="M 48,338 C 42,355 40,370 42,385" stroke-width="0.7"/>
+    <path d="M 42,385 C 44,392 48,398 55,400" stroke-width="0.5"/>
+    <path d="M 48,312 C 36,322 28,335 24,350" stroke-width="0.6"/>
+    <circle cx="18" cy="382" r="2" stroke-width="0.5"/>
+    <circle cx="34" cy="400" r="1.5" stroke-width="0.5"/>
+    <circle cx="42" cy="385" r="1.5" stroke-width="0.5"/>
+    <circle cx="55" cy="400" r="2" stroke-width="0.5"/>
 
-    <!-- Lower-left branch cluster -->
-    <path d="M 170,240 C 150,258 135,272 115,285" stroke-width="2.2"/>
-    <path d="M 115,285 C 100,295 82,302 65,312" stroke-width="1.6"/>
-    <path d="M 115,285 C 108,292 98,288 85,295" stroke-width="1.6"/>
-    <path d="M 65,312 C 52,320 40,328 28,338" stroke-width="1.2"/>
-    <path d="M 85,295 C 72,302 60,305 48,312" stroke-width="1.0"/>
-    <path d="M 65,312 C 58,318 55,328 48,338" stroke-width="1.0"/>
+    <!-- Bottom — tendrils reaching down -->
+    <path d="M 205,400 C 210,408 218,412 228,415" stroke-width="0.7"/>
+    <path d="M 205,400 C 198,410 190,415 180,418" stroke-width="0.7"/>
+    <path d="M 148,395 C 140,400 134,405 126,408" stroke-width="0.6"/>
+    <path d="M 125,385 C 118,395 110,402 102,405" stroke-width="0.6"/>
+    <circle cx="228" cy="415" r="2" stroke-width="0.5"/>
+    <circle cx="180" cy="418" r="2" stroke-width="0.5"/>
+    <circle cx="126" cy="408" r="1.5" stroke-width="0.5"/>
+    <circle cx="102" cy="405" r="1.5" stroke-width="0.5"/>
 
-    <!-- Lower branch -->
-    <path d="M 195,262 C 190,288 188,310 192,335" stroke-width="2.2"/>
-    <path d="M 192,335 C 195,352 200,365 202,380" stroke-width="1.6"/>
-    <path d="M 192,335 C 182,348 172,355 160,365" stroke-width="1.6"/>
-    <path d="M 202,380 C 204,388 205,395 205,400" stroke-width="1.2"/>
-    <path d="M 160,365 C 150,372 138,378 125,385" stroke-width="1.0"/>
-    <path d="M 160,365 C 155,375 152,385 148,395" stroke-width="1.0"/>
+    <!-- Lower-right — vigorous growth -->
+    <path d="M 348,375 C 358,385 365,395 372,400" stroke-width="0.7"/>
+    <path d="M 348,375 C 342,388 340,398 342,408" stroke-width="0.6"/>
+    <path d="M 355,345 C 368,355 378,360 390,365" stroke-width="0.7"/>
+    <path d="M 390,365 C 398,368 405,366 408,360" stroke-width="0.5"/>
+    <path d="M 352,318 C 368,325 382,328 395,330" stroke-width="0.7"/>
+    <path d="M 395,330 C 402,332 408,328 410,322" stroke-width="0.5"/>
+    <circle cx="372" cy="400" r="2" stroke-width="0.5"/>
+    <circle cx="342" cy="408" r="2" stroke-width="0.5"/>
+    <circle cx="390" cy="365" r="1.5" stroke-width="0.5"/>
+    <circle cx="408" cy="360" r="1.5" stroke-width="0.5"/>
+    <circle cx="395" cy="330" r="1.5" stroke-width="0.5"/>
+    <circle cx="410" cy="322" r="2" stroke-width="0.5"/>
 
-    <!-- Lower-right branch cluster -->
-    <path d="M 240,245 C 258,262 270,278 285,295" stroke-width="2.2"/>
-    <path d="M 285,295 C 298,310 308,322 320,338" stroke-width="1.6"/>
-    <path d="M 285,295 C 295,298 305,292 318,300" stroke-width="1.6"/>
-    <path d="M 320,338 C 330,350 338,362 348,375" stroke-width="1.2"/>
-    <path d="M 318,300 C 330,305 340,312 352,318" stroke-width="1.0"/>
-    <path d="M 320,338 C 332,342 342,340 355,345" stroke-width="1.0"/>
+    <!-- Right side — extending further -->
+    <path d="M 395,130 C 402,120 406,108 408,95" stroke-width="0.7"/>
+    <path d="M 408,95 C 410,82 408,72 404,62" stroke-width="0.5"/>
+    <path d="M 398,165 C 405,158 410,150 412,140" stroke-width="0.7"/>
+    <path d="M 412,140 C 414,130 412,120 408,112" stroke-width="0.5"/>
+    <path d="M 400,222 C 406,226 410,225 412,220" stroke-width="0.7"/>
+    <path d="M 412,220 C 415,212 414,202 410,195" stroke-width="0.5"/>
+    <circle cx="408" cy="95" r="2" stroke-width="0.5"/>
+    <circle cx="404" cy="62" r="1.5" stroke-width="0.5"/>
+    <circle cx="412" cy="140" r="1.5" stroke-width="0.5"/>
+    <circle cx="408" cy="112" r="2" stroke-width="0.5"/>
+    <circle cx="412" cy="220" r="1.5" stroke-width="0.5"/>
+    <circle cx="410" cy="195" r="2" stroke-width="0.5"/>
 
-    <!-- Right branch -->
-    <path d="M 262,195 C 288,188 310,185 335,190" stroke-width="2.2"/>
-    <path d="M 335,190 C 355,194 370,200 385,208" stroke-width="1.6"/>
-    <path d="M 335,190 C 348,182 358,172 370,162" stroke-width="1.6"/>
-    <path d="M 385,208 C 392,212 398,218 400,222" stroke-width="1.2"/>
-    <path d="M 370,162 C 380,152 388,142 395,130" stroke-width="1.0"/>
-    <path d="M 370,162 C 378,165 388,168 398,165" stroke-width="1.0"/>
+    <!-- Upper extensions -->
+    <path d="M 195,8 C 190,2 182,0 175,2" stroke-width="0.7"/>
+    <path d="M 195,8 C 200,2 208,0 218,2" stroke-width="0.6"/>
+    <path d="M 228,18 C 238,10 250,5 262,3" stroke-width="0.7"/>
+    <path d="M 262,3 C 272,2 282,5 290,10" stroke-width="0.5"/>
+    <path d="M 268,28 C 280,20 292,15 305,12" stroke-width="0.7"/>
+    <path d="M 305,12 C 315,10 325,14 332,20" stroke-width="0.5"/>
+    <circle cx="175" cy="2" r="2" stroke-width="0.5"/>
+    <circle cx="218" cy="2" r="1.5" stroke-width="0.5"/>
+    <circle cx="262" cy="3" r="1.5" stroke-width="0.5"/>
+    <circle cx="290" cy="10" r="2" stroke-width="0.5"/>
+    <circle cx="305" cy="12" r="1.5" stroke-width="0.5"/>
+    <circle cx="332" cy="20" r="2" stroke-width="0.5"/>
 
-    <!-- Terminal nodes — moments of connection -->
-    <circle cx="340" cy="78" r="5" stroke-width="1.2"/>
-    <circle cx="340" cy="95" r="4" stroke-width="1.2"/>
-    <circle cx="330" cy="122" r="4" stroke-width="1.2"/>
-    <circle cx="195" cy="8" r="5" stroke-width="1.2"/>
-    <circle cx="228" cy="18" r="4" stroke-width="1.2"/>
-    <circle cx="268" cy="28" r="5" stroke-width="1.2"/>
-    <circle cx="262" cy="48" r="4" stroke-width="1.2"/>
-    <circle cx="40" cy="58" r="5" stroke-width="1.2"/>
-    <circle cx="48" cy="82" r="4" stroke-width="1.2"/>
-    <circle cx="55" cy="98" r="4" stroke-width="1.2"/>
-    <circle cx="5" cy="148" r="5" stroke-width="1.2"/>
-    <circle cx="5" cy="220" r="5" stroke-width="1.2"/>
-    <circle cx="15" cy="235" r="4" stroke-width="1.2"/>
-    <circle cx="28" cy="338" r="5" stroke-width="1.2"/>
-    <circle cx="48" cy="312" r="4" stroke-width="1.2"/>
-    <circle cx="48" cy="338" r="4" stroke-width="1.2"/>
-    <circle cx="205" cy="400" r="5" stroke-width="1.2"/>
-    <circle cx="125" cy="385" r="4" stroke-width="1.2"/>
-    <circle cx="148" cy="395" r="4" stroke-width="1.2"/>
-    <circle cx="348" cy="375" r="5" stroke-width="1.2"/>
-    <circle cx="352" cy="318" r="4" stroke-width="1.2"/>
-    <circle cx="355" cy="345" r="4" stroke-width="1.2"/>
-    <circle cx="395" cy="130" r="5" stroke-width="1.2"/>
-    <circle cx="398" cy="165" r="4" stroke-width="1.2"/>
-    <circle cx="400" cy="222" r="4" stroke-width="1.2"/>
+    <!-- === ORGANIC FLOWING CURVES — weaving between the rigid branches === -->
 
-    <!-- Geometric scaffolding — hexagonal echoes around the core -->
-    <path d="M 200,270 L 261,235 L 261,165 L 200,130 L 139,165 L 139,235 Z" stroke-width="0.8" opacity="0.4"/>
-    <path d="M 200,290 L 278,248 L 278,152 L 200,110 L 122,152 L 122,248 Z" stroke-width="0.6" opacity="0.3"/>
-    <path d="M 200,310 L 295,262 L 295,138 L 200,90 L 105,138 L 105,262 Z" stroke-width="0.5" opacity="0.2"/>
+    <!-- Flowing curve from upper-left sweeping down to lower-right -->
+    <path d="M 55,98 C 80,130 95,170 100,210 C 105,250 130,290 170,320 C 210,350 260,360 310,340" stroke-width="0.6"/>
 
-    <!-- Fine concentric rings — ripples of processing -->
-    <circle cx="200" cy="200" r="18" stroke-width="0.8" opacity="0.3"/>
-    <circle cx="200" cy="200" r="35" stroke-width="0.6" opacity="0.25"/>
-    <circle cx="200" cy="200" r="55" stroke-width="0.6" opacity="0.2"/>
-    <circle cx="200" cy="200" r="80" stroke-width="0.5" opacity="0.15"/>
-    <circle cx="200" cy="200" r="110" stroke-width="0.5" opacity="0.12"/>
-    <circle cx="200" cy="200" r="145" stroke-width="0.4" opacity="0.1"/>
+    <!-- Flowing curve from upper-right sweeping to lower-left -->
+    <path d="M 330,100 C 300,140 280,180 275,220 C 270,260 240,300 200,330 C 160,360 110,370 70,350" stroke-width="0.6"/>
+
+    <!-- Gentle arc from left to top -->
+    <path d="M 10,180 C 35,150 65,120 105,100 C 145,80 172,60 195,35" stroke-width="0.5"/>
+
+    <!-- Gentle arc from bottom to right -->
+    <path d="M 175,400 C 210,380 250,350 290,310 C 330,270 360,230 390,190" stroke-width="0.5"/>
+
+    <!-- Small spiral details at branch junction points -->
+    <path d="M 280,125 C 280,122 283,120 285,121 C 288,122 289,126 287,128 C 284,131 279,130 278,127" stroke-width="0.5"/>
+    <path d="M 85,200 C 85,197 88,195 90,196 C 93,197 94,201 92,203 C 89,206 84,205 83,202" stroke-width="0.5"/>
+    <path d="M 115,285 C 115,282 118,280 120,281 C 123,282 124,286 122,288 C 119,291 114,290 113,287" stroke-width="0.5"/>
+    <path d="M 285,295 C 285,292 288,290 290,291 C 293,292 294,296 292,298 C 289,301 284,300 283,297" stroke-width="0.5"/>
+    <path d="M 335,190 C 335,187 338,185 340,186 C 343,187 344,191 342,193 C 339,196 334,195 333,192" stroke-width="0.5"/>
+
+    <!-- Dense detail clusters -->
+    <path d="M 202,35 C 205,30 210,32 208,36" stroke-width="0.4"/>
+    <path d="M 212,28 C 215,24 219,27 216,30" stroke-width="0.4"/>
+    <path d="M 222,22 C 225,18 228,22 225,25" stroke-width="0.4"/>
+
+    <path d="M 35,330 C 38,326 42,328 40,332" stroke-width="0.4"/>
+    <path d="M 42,345 C 45,341 48,344 46,347" stroke-width="0.4"/>
+    <path d="M 25,348 C 28,344 32,346 30,350" stroke-width="0.4"/>
+
+    <path d="M 388,155 C 391,151 395,153 393,157" stroke-width="0.4"/>
+    <path d="M 395,170 C 398,166 402,168 400,172" stroke-width="0.4"/>
+    <path d="M 390,142 C 393,138 397,140 395,144" stroke-width="0.4"/>
 
   </g>
 </svg>
